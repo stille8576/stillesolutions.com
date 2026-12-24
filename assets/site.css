@@ -1,0 +1,109 @@
+/* Stille Solutions — shared styles
+   Idea: an aeronautical-chart language. Graphite from the logo, chart blue for
+   plans and grids, route magenta only for flight paths, links and focus. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F5F6F4,#13181B);
+  --ink:light-dark(#1D2326,#E6EAEC);
+  --muted:light-dark(#525D64,#A2ADB3);
+  --line:light-dark(#D3D9DB,#2C353A);
+  --panel:light-dark(#E6ECEF,#1A2226);
+  --band:light-dark(#262C30,#0D1113);
+  --band-ink:#EEF1F2;
+  --band-muted:#AEB8BD;
+  --chart:light-dark(#2E5E87,#86B6DE);
+  --route:light-dark(#B8166F,#F15AAE);
+  --graphite:light-dark(#2B3135,#E6EAEC);
+  --wrap:1200px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--route)}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:-.015em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:21px;line-height:1.2;letter-spacing:0}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:58ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
+.skip:focus{left:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink)}
+.brand svg{width:58px;height:auto;color:var(--graphite)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav a{display:block;padding:10px 12px;text-decoration:none;font-weight:600;font-size:16px;border-radius:4px}
+.nav a[aria-current=page]{color:var(--route);box-shadow:inset 0 -2px 0 var(--route);border-radius:0}
+.nav .cta a{background:var(--graphite);color:var(--bg);margin-left:8px;border-radius:4px}
+.nav .cta a:hover{background:var(--route);color:#fff}
+.menu{display:none}
+@media (max-width:860px){
+  .nav{display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid var(--line);border-radius:4px;min-height:44px}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu ul{position:absolute;right:0;top:52px;list-style:none;margin:0;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;width:min(78vw,280px);box-shadow:0 12px 30px rgb(0 0 0 / .18)}
+  .menu a{display:block;padding:12px;text-decoration:none;font-weight:600}
+  .menu a[aria-current=page]{color:var(--route)}
+}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid var(--graphite)}
+.btn.solid{background:var(--graphite);color:var(--bg)}
+.btn.solid:hover{background:var(--route);border-color:var(--route);color:#fff}
+.btn.line:hover{border-color:var(--route)}
+.band .btn{border-color:var(--band-ink);color:var(--band-ink)}
+.band .btn.solid{background:var(--band-ink);color:#1D2326}
+.band .btn.solid:hover{background:var(--route);border-color:var(--route);color:#fff}
+
+/* sections */
+section{padding:clamp(64px,9vw,112px) 0}
+.band{background:var(--band);color:var(--band-ink)}
+.band .lede,.band p.muted{color:var(--band-muted)}
+.band a:hover{color:#F7A3D0}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.muted{color:var(--muted)}
+
+/* page head for inner pages */
+.phead{padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,64px);border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 79px,color-mix(in srgb,var(--chart) 12%,transparent) 79px 80px),repeating-linear-gradient(0deg,transparent 0 79px,color-mix(in srgb,var(--chart) 12%,transparent) 79px 80px),var(--bg)}
+.phead h1{max-width:18ch}
+
+/* lists of items with a rule above, not cards */
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 clamp(28px,4vw,56px)}
+.rows>div{border-top:2px solid var(--graphite);padding:22px 0 30px}
+.band .rows>div{border-top-color:var(--band-ink)}
+.rows p{margin:0;color:var(--muted);font-size:16px}
+.band .rows p{color:var(--band-muted)}
+
+/* closing call to action */
+.close{background:var(--panel);border-top:1px solid var(--line)}
+.close .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.close h2{max-width:20ch;margin:0}
+.close .btns{margin:0}
+
+/* footer */
+footer{background:var(--band);color:var(--band-muted);padding:48px 0 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+footer .brand{color:var(--band-ink)}
+footer .brand svg{color:var(--band-ink)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+footer a{color:var(--band-ink);text-decoration:none}
+footer a:hover{color:#F7A3D0}
+footer small{display:block;margin-top:14px}
+@media (max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* placeholder text that must be replaced before launch */
+.ph{background:color-mix(in srgb,var(--route) 14%,transparent);border:1px dashed var(--route);padding:1px 6px;border-radius:3px;font-weight:600}
+.band+footer{border-top:1px solid #3A4349}
